@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>SideQuestLog</string>
+	<string>Side Quest Log</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -34,8 +34,14 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Side Quest Log uses the camera to take a photo that proves you finished a quest.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Side Quest Log lets you pick a photo from your library to prove you finished a quest.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string></string>
+	<string>Side Quest Log stamps your location on a quest photo so your journal shows where you did it.</string>
+	<key>UIUserInterfaceStyle</key>
+	<string>Light</string>
 	<key>RCTNewArchEnabled</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

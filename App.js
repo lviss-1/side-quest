@@ -15,6 +15,9 @@ import { loadQuests, saveQuests } from './storage';
 import { colors } from './theme';
 import BoardScreen from './screens/BoardScreen';
 import DetailScreen from './screens/DetailScreen';
+import JournalScreen from './screens/JournalScreen';
+import ProofScreen from './screens/ProofScreen';
+import TabBar from './TabBar';
 
 function App() {
   return (
@@ -78,6 +81,23 @@ function AppContent() {
     setQuests(prev => [acceptedQuest, ...prev]);
   };
 
+  const completeQuest = proof => {
+    const completedQuest = {
+      ...currentQuest,
+      status: QuestStatus.COMPLETED,
+      completedAt: new Date().toISOString(),
+      proof,
+    };
+    setQuests(prev =>
+      prev.map(quest =>
+        quest.id === completedQuest.id ? completedQuest : quest,
+      ),
+    );
+    setCurrentQuest(null);
+    setShowFallbackNotice(false);
+    changeScreen(Screen.JOURNAL);
+  };
+
   const totalXp = getTotalXp(quests);
   const rankInfo = getRankInfo(totalXp);
 
@@ -103,22 +123,50 @@ function AppContent() {
             changeScreen={changeScreen}
           />
         );
+      case Screen.PROOF:
+        return (
+          <ProofScreen
+            quest={currentQuest}
+            onComplete={completeQuest}
+            changeScreen={changeScreen}
+          />
+        );
+      case Screen.JOURNAL:
+        return (
+          <JournalScreen
+            quests={quests}
+            totalXp={totalXp}
+            rankInfo={rankInfo}
+          />
+        );
       default:
         return null;
     }
   };
 
+  const showTabs =
+    ready &&
+    (currentScreen === Screen.BOARD || currentScreen === Screen.JOURNAL);
+  const bottomPadding = showTabs ? 0 : insets.bottom;
+
   return (
     <View
       style={[
         styles.container,
-        { paddingTop: insets.top, paddingBottom: insets.bottom },
+        { paddingTop: insets.top, paddingBottom: bottomPadding },
       ]}
     >
       {ready ? (
         renderCurrentScreen()
       ) : (
         <ActivityIndicator color={colors.accent} style={styles.loading} />
+      )}
+      {showTabs && (
+        <TabBar
+          currentScreen={currentScreen}
+          changeScreen={changeScreen}
+          bottomInset={insets.bottom}
+        />
       )}
     </View>
   );

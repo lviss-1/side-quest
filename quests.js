@@ -133,5 +133,8 @@ export const getRankCaption = (totalXp, rankInfo) =>
     ? `${rankInfo.nextAt - totalXp} xp to ${rankInfo.nextRank}`
     : 'Max rank';
 
+export const formatCoordinates = (lat, lng) =>
+  `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+
 export const getParticipantsLabel = participants =>
   participants === 1 ? '1 person' : `${participants} people`;
