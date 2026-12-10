@@ -1,7 +1,7 @@
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { QuestStatus } from '../enums';
 import { formatCoordinates, getRankCaption } from '../quests';
-import { colors, sharedStyles } from '../theme';
+import { colors, fonts, sharedStyles } from '../theme';
 
 const formatCompletedDate = isoString =>
   new Date(isoString).toLocaleDateString('en-US', {
@@ -20,7 +20,7 @@ export default function JournalScreen({ quests, totalXp, rankInfo }) {
     <View style={styles.container}>
       <Text style={[sharedStyles.screenTitle, styles.title]}>Journal</Text>
 
-      <View style={styles.rankCard}>
+      <View style={[styles.rankCard, sharedStyles.cornersB]}>
         <View style={styles.rankRow}>
           <Text style={styles.rankName}>{rankInfo.rank}</Text>
           <Text style={styles.rankXp}>{totalXp} xp</Text>
@@ -44,7 +44,7 @@ export default function JournalScreen({ quests, totalXp, rankInfo }) {
           Quests you complete show up here with their photo.
         </Text>
       ) : (
-        <ScrollView style={styles.list}>
+        <ScrollView style={[styles.list, sharedStyles.cornersA]}>
           {completedQuests.map((quest, index) => (
             <View
               key={quest.id}
@@ -82,7 +82,6 @@ const styles = StyleSheet.create({
   title: { marginBottom: 20 },
   rankCard: {
     backgroundColor: colors.accent,
-    borderRadius: 16,
     padding: 20,
     marginBottom: 28,
   },
@@ -92,8 +91,8 @@ const styles = StyleSheet.create({
     alignItems: 'baseline',
     marginBottom: 12,
   },
-  rankName: { fontSize: 28, fontWeight: '700', color: colors.card },
-  rankXp: { fontSize: 17, color: colors.card, fontVariant: ['tabular-nums'] },
+  rankName: { fontFamily: fonts.hand, fontSize: 34, color: colors.card },
+  rankXp: { fontFamily: fonts.hand, fontSize: 22, color: colors.card },
   barTrack: {
     height: 10,
     borderRadius: 5,
@@ -101,19 +100,23 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   barFill: { height: '100%', backgroundColor: colors.gold },
-  rankCaption: { fontSize: 13, color: colors.card, marginTop: 8 },
+  rankCaption: {
+    fontFamily: fonts.hand,
+    fontSize: 16,
+    color: colors.card,
+    marginTop: 8,
+  },
   sectionTitle: {
-    fontSize: 20,
-    fontWeight: '600',
+    fontFamily: fonts.hand,
+    fontSize: 24,
     color: colors.text,
     marginBottom: 12,
   },
-  empty: { fontSize: 17, color: colors.muted },
+  empty: { fontFamily: fonts.hand, fontSize: 20, color: colors.muted },
   list: {
     flexGrow: 0,
     flexShrink: 1,
     backgroundColor: colors.card,
-    borderRadius: 12,
     marginBottom: 16,
   },
   row: {
@@ -133,12 +136,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   rowText: { flex: 1 },
-  rowTitle: { fontSize: 17, color: colors.text },
-  rowMeta: { fontSize: 13, color: colors.muted, marginTop: 2 },
-  rowXp: {
-    fontSize: 17,
-    fontWeight: '600',
-    color: colors.text,
-    fontVariant: ['tabular-nums'],
+  rowTitle: { fontFamily: fonts.hand, fontSize: 20, color: colors.text },
+  rowMeta: {
+    fontFamily: fonts.hand,
+    fontSize: 16,
+    color: colors.muted,
+    marginTop: 2,
   },
+  rowXp: { fontFamily: fonts.hand, fontSize: 22, color: colors.text },
 });

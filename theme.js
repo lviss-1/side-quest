@@ -15,16 +15,29 @@ export const colors = {
   error: '#C0392B',
 };
 
+export const fonts = {
+  hand: 'PatrickHand-Regular',
+};
+
 export const sharedStyles = StyleSheet.create({
   screenTitle: {
-    fontSize: 34,
-    fontWeight: '700',
+    fontFamily: fonts.hand,
+    fontSize: 40,
     color: colors.text,
   },
   backLink: {
-    alignItems: 'flex-start',
-    marginLeft: -8,
-    marginBottom: 8,
+    alignSelf: 'flex-start',
+    paddingVertical: 8,
+    marginBottom: 4,
+  },
+  textButton: {
+    alignItems: 'center',
+    paddingVertical: 10,
+  },
+  textButtonText: {
+    fontFamily: fonts.hand,
+    fontSize: 20,
+    color: colors.accent,
   },
   chipRow: {
     flexDirection: 'row',
@@ -32,7 +45,8 @@ export const sharedStyles = StyleSheet.create({
     gap: 8,
   },
   chip: {
-    fontSize: 13,
+    fontFamily: fonts.hand,
+    fontSize: 16,
     color: colors.text,
     backgroundColor: colors.background,
     borderRadius: 8,
@@ -45,13 +59,12 @@ export const sharedStyles = StyleSheet.create({
   },
   primaryButton: {
     backgroundColor: colors.accent,
-    borderRadius: 10,
     paddingVertical: 14,
     alignItems: 'center',
   },
   primaryButtonText: {
-    fontSize: 17,
-    fontWeight: '600',
+    fontFamily: fonts.hand,
+    fontSize: 22,
     color: colors.card,
   },
   disabled: {
@@ -59,5 +72,23 @@ export const sharedStyles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.7,
+  },
+  cornersA: {
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 30,
+    borderBottomRightRadius: 18,
+    borderBottomLeftRadius: 28,
+  },
+  cornersB: {
+    borderTopLeftRadius: 30,
+    borderTopRightRadius: 18,
+    borderBottomRightRadius: 28,
+    borderBottomLeftRadius: 20,
+  },
+  cornersC: {
+    borderTopLeftRadius: 18,
+    borderTopRightRadius: 26,
+    borderBottomRightRadius: 30,
+    borderBottomLeftRadius: 22,
   },
 });

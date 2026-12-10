@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Button, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { QuestStatus, Screen } from '../enums';
 import { getParticipantsLabel } from '../quests';
-import { colors, sharedStyles } from '../theme';
+import { colors, fonts, sharedStyles } from '../theme';
 
 const TAPS_TO_ACCEPT = 3;
 const TAP_RESET_MS = 600;
@@ -38,13 +38,12 @@ export default function DetailScreen({ quest, onAccept, changeScreen }) {
 
   return (
     <View style={styles.container}>
-      <View style={sharedStyles.backLink}>
-        <Button
-          title="‹ Board"
-          color={colors.accent}
-          onPress={() => changeScreen(Screen.BOARD)}
-        />
-      </View>
+      <Pressable
+        style={sharedStyles.backLink}
+        onPress={() => changeScreen(Screen.BOARD)}
+      >
+        <Text style={sharedStyles.textButtonText}>‹ Board</Text>
+      </Pressable>
 
       <Text style={[sharedStyles.screenTitle, styles.title]}>
         {quest.activity}
@@ -64,14 +63,17 @@ export default function DetailScreen({ quest, onAccept, changeScreen }) {
       </View>
 
       {isAccepted ? (
-        <View style={styles.acceptedPanel}>
+        <View style={[styles.acceptedPanel, sharedStyles.cornersB]}>
           <Text style={styles.acceptedTitle}>Quest accepted</Text>
           <Text style={styles.acceptedBody}>
             Take a photo when you're done to earn {quest.xp} xp.
           </Text>
         </View>
       ) : (
-        <Pressable style={styles.tapZone} onPress={handleTap}>
+        <Pressable
+          style={[styles.tapZone, sharedStyles.cornersB]}
+          onPress={handleTap}
+        >
           <Text style={styles.tapPrompt}>Tap 3 times to accept</Text>
           <View style={styles.dotRow}>
             {Array.from({ length: TAPS_TO_ACCEPT }, (_, index) => (
@@ -88,6 +90,7 @@ export default function DetailScreen({ quest, onAccept, changeScreen }) {
         <Pressable
           style={({ pressed }) => [
             sharedStyles.primaryButton,
+            sharedStyles.cornersC,
             styles.proveButton,
             pressed && sharedStyles.pressed,
           ]}
@@ -110,13 +113,12 @@ const styles = StyleSheet.create({
     borderColor: colors.accent,
     borderStyle: 'dashed',
     borderWidth: 2,
-    borderRadius: 16,
     paddingVertical: 48,
     alignItems: 'center',
   },
   tapPrompt: {
-    fontSize: 20,
-    fontWeight: '600',
+    fontFamily: fonts.hand,
+    fontSize: 26,
     color: colors.text,
     marginBottom: 20,
   },
@@ -131,15 +133,14 @@ const styles = StyleSheet.create({
   dotFilled: { backgroundColor: colors.accent },
   acceptedPanel: {
     backgroundColor: colors.successSoft,
-    borderRadius: 16,
     padding: 20,
   },
   acceptedTitle: {
-    fontSize: 20,
-    fontWeight: '600',
+    fontFamily: fonts.hand,
+    fontSize: 26,
     color: colors.text,
     marginBottom: 4,
   },
-  acceptedBody: { fontSize: 17, color: colors.text },
+  acceptedBody: { fontFamily: fonts.hand, fontSize: 20, color: colors.text },
   proveButton: { marginTop: 'auto', marginBottom: 16 },
 });

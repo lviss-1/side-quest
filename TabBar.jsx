@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Screen } from './enums';
-import { colors } from './theme';
+import { colors, fonts } from './theme';
 
 const TABS = [
   { screen: Screen.BOARD, label: 'Board' },
@@ -38,6 +38,6 @@ const styles = StyleSheet.create({
     borderTopColor: colors.border,
   },
   tab: { flex: 1, alignItems: 'center', paddingVertical: 14 },
-  label: { fontSize: 15, fontWeight: '500', color: colors.muted },
-  activeLabel: { fontWeight: '600', color: colors.accent },
+  label: { fontFamily: fonts.hand, fontSize: 20, color: colors.muted },
+  activeLabel: { color: colors.accent },
 });

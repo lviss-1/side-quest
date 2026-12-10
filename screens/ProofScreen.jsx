@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { Button, Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import Geolocation from '@react-native-community/geolocation';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { Screen } from '../enums';
 import { formatCoordinates } from '../quests';
-import { colors, sharedStyles } from '../theme';
+import { colors, fonts, sharedStyles } from '../theme';
 
 Geolocation.setRNConfiguration({
   skipPermissionRequests: false,
@@ -99,30 +99,29 @@ export default function ProofScreen({ quest, onComplete, changeScreen }) {
 
   return (
     <View style={styles.container}>
-      <View style={sharedStyles.backLink}>
-        <Button
-          title="‹ Quest"
-          color={colors.accent}
-          onPress={() => changeScreen(Screen.DETAIL)}
-        />
-      </View>
+      <Pressable
+        style={sharedStyles.backLink}
+        onPress={() => changeScreen(Screen.DETAIL)}
+      >
+        <Text style={sharedStyles.textButtonText}>‹ Quest</Text>
+      </Pressable>
       <Text style={[sharedStyles.screenTitle, styles.title]}>Prove it</Text>
 
-      <View style={styles.photoBox}>
+      <View style={[styles.photoBox, sharedStyles.cornersC]}>
         {photoUri ? (
           <Image source={{ uri: photoUri }} style={styles.photo} />
         ) : (
           <Text style={styles.placeholder}>Your photo shows up here</Text>
         )}
       </View>
-      <Button
-        title={photoUri ? 'Retake photo' : 'Take photo'}
-        color={colors.accent}
-        onPress={takePhoto}
-      />
+      <Pressable style={sharedStyles.textButton} onPress={takePhoto}>
+        <Text style={sharedStyles.textButtonText}>
+          {photoUri ? 'Retake photo' : 'Take photo'}
+        </Text>
+      </Pressable>
       {photoError && <Text style={styles.error}>{photoError}</Text>}
 
-      <View style={styles.locationCard}>
+      <View style={[styles.locationCard, sharedStyles.cornersA]}>
         <Text style={styles.locationLabel}>Your location</Text>
         <Text style={styles.locationValue}>{getLocationText()}</Text>
       </View>
@@ -131,6 +130,7 @@ export default function ProofScreen({ quest, onComplete, changeScreen }) {
         disabled={!canComplete}
         style={({ pressed }) => [
           sharedStyles.primaryButton,
+          sharedStyles.cornersB,
           styles.completeButton,
           !canComplete && sharedStyles.disabled,
           pressed && sharedStyles.pressed,
@@ -159,26 +159,30 @@ const styles = StyleSheet.create({
     backgroundColor: colors.card,
     borderColor: colors.border,
     borderWidth: 1,
-    borderRadius: 16,
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 8,
   },
   photo: { width: '100%', height: '100%' },
-  placeholder: { fontSize: 15, color: colors.muted },
-  error: { fontSize: 13, color: colors.error, textAlign: 'center' },
+  placeholder: { fontFamily: fonts.hand, fontSize: 18, color: colors.muted },
+  error: {
+    fontFamily: fonts.hand,
+    fontSize: 16,
+    color: colors.error,
+    textAlign: 'center',
+  },
   locationCard: {
     backgroundColor: colors.card,
-    borderRadius: 12,
     padding: 16,
     marginTop: 16,
   },
-  locationLabel: { fontSize: 13, color: colors.muted, marginBottom: 4 },
-  locationValue: {
-    fontSize: 17,
-    color: colors.text,
-    fontVariant: ['tabular-nums'],
+  locationLabel: {
+    fontFamily: fonts.hand,
+    fontSize: 16,
+    color: colors.muted,
+    marginBottom: 4,
   },
+  locationValue: { fontFamily: fonts.hand, fontSize: 20, color: colors.text },
   completeButton: { marginTop: 'auto', marginBottom: 16 },
 });

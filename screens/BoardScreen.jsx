@@ -1,6 +1,5 @@
 import {
   ActivityIndicator,
-  Button,
   Pressable,
   StyleSheet,
   Text,
@@ -8,7 +7,7 @@ import {
 } from 'react-native';
 import { QuestStatus, Screen } from '../enums';
 import { getRankCaption } from '../quests';
-import { colors, sharedStyles } from '../theme';
+import { colors, fonts, sharedStyles } from '../theme';
 
 export default function BoardScreen({
   currentQuest,
@@ -37,6 +36,7 @@ export default function BoardScreen({
         <Pressable
           style={({ pressed }) => [
             sharedStyles.primaryButton,
+            sharedStyles.cornersB,
             pressed && sharedStyles.pressed,
           ]}
           onPress={onRoll}
@@ -46,7 +46,15 @@ export default function BoardScreen({
       );
     }
     return (
-      <Button title="Roll a new quest" color={colors.accent} onPress={onRoll} />
+      <Pressable
+        style={({ pressed }) => [
+          sharedStyles.textButton,
+          pressed && sharedStyles.pressed,
+        ]}
+        onPress={onRoll}
+      >
+        <Text style={sharedStyles.textButtonText}>Roll a new quest</Text>
+      </Pressable>
     );
   };
 
@@ -68,7 +76,7 @@ export default function BoardScreen({
       <Text style={styles.caption}>{getRankCaption(totalXp, rankInfo)}</Text>
 
       {currentQuest ? (
-        <View style={styles.questCard}>
+        <View style={[styles.questCard, sharedStyles.cornersA]}>
           <Text style={styles.questTitle}>{currentQuest.activity}</Text>
           <View style={sharedStyles.chipRow}>
             <Text style={[sharedStyles.chip, sharedStyles.capitalize]}>
@@ -92,6 +100,7 @@ export default function BoardScreen({
           <Pressable
             style={({ pressed }) => [
               sharedStyles.primaryButton,
+              sharedStyles.cornersC,
               pressed && sharedStyles.pressed,
             ]}
             onPress={() => changeScreen(Screen.DETAIL)}
@@ -116,8 +125,8 @@ const styles = StyleSheet.create({
     alignItems: 'baseline',
     marginBottom: 8,
   },
-  rank: { fontSize: 17, fontWeight: '600', color: colors.text },
-  xp: { fontSize: 17, color: colors.text, fontVariant: ['tabular-nums'] },
+  rank: { fontFamily: fonts.hand, fontSize: 22, color: colors.text },
+  xp: { fontFamily: fonts.hand, fontSize: 22, color: colors.text },
   barTrack: {
     height: 10,
     borderRadius: 5,
@@ -126,7 +135,8 @@ const styles = StyleSheet.create({
   },
   barFill: { height: '100%', backgroundColor: colors.gold },
   caption: {
-    fontSize: 13,
+    fontFamily: fonts.hand,
+    fontSize: 16,
     color: colors.muted,
     marginTop: 6,
     marginBottom: 24,
@@ -135,18 +145,27 @@ const styles = StyleSheet.create({
     backgroundColor: colors.card,
     borderColor: colors.border,
     borderWidth: 1,
-    borderRadius: 16,
     padding: 20,
   },
   questTitle: {
-    fontSize: 22,
-    fontWeight: '600',
+    fontFamily: fonts.hand,
+    fontSize: 27,
     color: colors.text,
     marginBottom: 12,
   },
-  empty: { fontSize: 17, color: colors.muted },
-  notice: { fontSize: 13, color: colors.muted, marginTop: 12 },
+  empty: { fontFamily: fonts.hand, fontSize: 20, color: colors.muted },
+  notice: {
+    fontFamily: fonts.hand,
+    fontSize: 16,
+    color: colors.muted,
+    marginTop: 12,
+  },
   actions: { marginTop: 'auto', paddingBottom: 16, gap: 8 },
-  hint: { fontSize: 13, color: colors.muted, textAlign: 'center' },
+  hint: {
+    fontFamily: fonts.hand,
+    fontSize: 16,
+    color: colors.muted,
+    textAlign: 'center',
+  },
   spinner: { paddingVertical: 8 },
 });
